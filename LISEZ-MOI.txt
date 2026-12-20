@@ -1,0 +1,30 @@
+VELTO · mise à jour : essai sans compte, questionnaire après scan, nouvelle landing
+=====================================================================================
+
+ÉTAPE 1 · Supabase (dashboard)
+  Authentication > Sign In / Providers :
+    - activer « Allow anonymous sign-ins »
+    - activer « Allow manual linking » (pour lier Google à un compte invité)
+  (recommandé) Authentication > Attack Protection : activer un CAPTCHA
+
+ÉTAPE 2 · SQL
+  Supabase > SQL Editor : coller et lancer supabase/guest-scans.sql (une seule fois, relançable sans risque).
+  Copie aussi ce fichier dans ton dossier supabase/.
+
+ÉTAPE 3 · Fichiers à REMPLACER ou AJOUTER dans ton projet
+  index.html                          (remplace)
+  css/velto-v5.css                    (nouveau)
+  js/auth.js                          (remplace)
+  js/landing.js                       (remplace)
+  js/components/guest.js              (nouveau)
+  netlify/functions/ad.js             (remplace)
+  netlify/functions/scan.js           (remplace)
+  netlify/functions/assistant.js      (remplace l'ancien fichier au nom « mnt_user-data_outputs_... »)
+  supabase/guest-scans.sql            (nouveau)
+
+ÉTAPE 4 · Netlify (facultatif)
+  Variable IP_SALT : une chaîne aléatoire, pour l'empreinte d'IP du anti-abus.
+
+LIRE LES RÉPONSES DU QUESTIONNAIRE
+  Supabase > Table Editor > scan_feedback (réponses détaillées)
+  Supabase > Table Editor > feedback_summary (ce qui bloque / ce qui plaît, classé)

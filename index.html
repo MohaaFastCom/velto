@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr" class="auth-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google-site-verification" content="WjLwpbzrnx3hWGvCGI1dB-TgkYQTdZwwFQS2Vw9H5hk">
+<title>VELTO · Trouve la bonne voiture au bon prix</title>
+<meta name="description" content="Colle le lien d’une annonce ou décris la voiture que tu cherches : VELTO la compare au marché, évalue la fiabilité du modèle, chiffre le coût réel et rend un score sur 100.">
+<meta name="theme-color" content="#080706">
+<meta property="og:title" content="VELTO · Trouve la bonne voiture au bon prix"><meta property="og:description" content="Analyse d’annonce et recherche par critères : score sur 100, cote estimée, fiabilité du modèle et marge de revente.">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="VELTO">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Newsreader:wght@400&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/landing.css"><link rel="stylesheet" href="css/glass-sidebar.css"><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/velto-v2.css"><link rel="stylesheet" href="css/velto-v3.css"><link rel="stylesheet" href="css/velto-v4.css?v=2"><link rel="stylesheet" href="css/velto-v5.css?v=1"><link rel="stylesheet" href="css/velto-chartly.css">
+<script>setTimeout(function(){document.documentElement.classList.remove('auth-pending')},6000)</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zoz14w9rn5");
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M4 10h9M4 14h9"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M4 5v14M20 12H9M13 8l-4 4 4 4"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M20 5v14M4 12h11M11 8l4 4-4 4"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M16 8l4 4-4 4M20 12H9"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
+<symbol id="i-infinity" viewBox="0 0 24 24"><path d="M7 8a4 4 0 1 0 0 8c4 0 6-8 10-8a4 4 0 1 1 0 8c-4 0-6-8-10-8z"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+</defs></svg>
+
+<!-- ================= LANDING ================= -->
+<div id="landing">
+<header class="l-head" id="l-head"><div class="wrap l-head-in">
+  <a class="l-logo" href="#top" aria-label="VELTO, accueil"><span class="wm" role="img" aria-label="VELTO">velto<i></i><i></i><i></i></span></a>
+  <nav class="tube" id="l-nav" aria-label="Navigation principale"><span class="tube-lamp" aria-hidden="true"></span>
+    <a href="#comment" data-sec="comment"><span class="tube-t">Comment ça marche</span><svg class="ico tube-i" aria-hidden="true"><use href="#i-list"/></svg></a>
+    <a href="#score" data-sec="score"><span class="tube-t">Le score</span><svg class="ico tube-i" aria-hidden="true"><use href="#i-gauge"/></svg></a>
+    <a href="#tarifs" data-sec="tarifs"><span class="tube-t">Tarifs</span><svg class="ico tube-i" aria-hidden="true"><use href="#i-card"/></svg></a>
+    <a href="#faq" data-sec="faq"><span class="tube-t">FAQ</span><svg class="ico tube-i" aria-hidden="true"><use href="#i-chat"/></svg></a>
+  </nav>
+  <div class="l-cta"><button class="btn ghost sm" type="button" data-auth="login">Se connecter</button><button class="btn primary sm" type="button" data-hero>Essayer gratuitement</button></div>
+</div></header>
+
+<main>
+<section class="hero" id="top" data-tone="dark">
+<div class="v-arcs" id="hero-arcs" aria-hidden="true"></div><div class="v-veil" aria-hidden="true"></div><div class="v-fade" aria-hidden="true"></div>
+<div class="wrap">
+<div class="hero-badges"><span class="hb"><i class="live-dot"></i><span><b id="hb-num">871</b> annonces passées au crible</span></span><span class="hb"><span>Score sur 100 · cote du marché · marge de revente</span></span></div>
+  <h1 class="hero-h1" id="hero-h1"><span class="h1-top">Repère les meilleures affaires</span><span class="h1-grid"><span class="h1-line"><span class="hl-box"><span class="hl-w">en quelques secondes</span><span class="hl-ring" aria-hidden="true"><i class="hl-frame"></i><span class="hl-cur"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 2v15.5l4.1-3.7 2.7 6 2.6-1.2-2.7-5.9h5.6z"/></svg></span></span></span></span><span class="h1-line" aria-hidden="true"><span class="hl-box"><span class="hl-w">avant tout le monde</span><span class="hl-ring" aria-hidden="true"><i class="hl-frame"></i><span class="hl-cur"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 2v15.5l4.1-3.7 2.7 6 2.6-1.2-2.7-5.9h5.6z"/></svg></span></span></span></span><span class="h1-line" aria-hidden="true"><span class="hl-box"><span class="hl-w">avec la vraie marge</span><span class="hl-ring" aria-hidden="true"><i class="hl-frame"></i><span class="hl-cur"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 2v15.5l4.1-3.7 2.7 6 2.6-1.2-2.7-5.9h5.6z"/></svg></span></span></span></span></span></h1>
+  <p class="lead">Colle une annonce ou décris ta voiture : VELTO la compare au marché et rend un score sur 100.</p>
+  <a class="promo-pill" href="#tarifs" hidden><i class="live-dot hot"></i><span>Offre de lancement · 2 mois offerts en annuel</span><b data-promo-left></b></a>
+  <div class="seg hero-mode" role="group" aria-label="Que veux-tu faire ?"><button type="button" data-hm="link" aria-pressed="true">J’ai une annonce</button><button type="button" data-hm="search" aria-pressed="false">Je cherche une voiture</button></div>
+  <div class="hero-box">
+    <form class="urlbox" id="hero-form" novalidate>
+      <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><label class="sr" for="hero-url">Lien de l’annonce Leboncoin</label>
+      <input id="hero-url" type="url" placeholder="https://www.leboncoin.fr/ad/voitures/…" autocomplete="off">
+      <button class="btn primary" type="submit">Analyser</button>
+    </form>
+    <form class="hs-form" id="hero-search" novalidate hidden>
+      <div class="field"><label for="hs-budget">Budget max.</label><div class="with-unit"><input class="input" id="hs-budget" inputmode="numeric" placeholder="15000"><span>€</span></div></div>
+      <div class="field"><label for="hs-make">Marque</label><input class="input" id="hs-make" placeholder="Peugeot" autocomplete="off"></div>
+      <div class="field"><label for="hs-model">Modèle</label><input class="input" id="hs-model" placeholder="308" autocomplete="off"></div>
+      <div class="field"><label for="hs-km">Kilométrage max.</label><div class="with-unit"><input class="input" id="hs-km" inputmode="numeric" placeholder="100000"><span>km</span></div></div>
+      <div class="field"><label for="hs-ymin">Année min.</label><input class="input" id="hs-ymin" inputmode="numeric" placeholder="2016" maxlength="4"></div>
+      <div class="field"><label for="hs-ymax">Année max.</label><input class="input" id="hs-ymax" inputmode="numeric" placeholder="2023" maxlength="4"></div>
+      <div class="field w3"><label for="hs-fuel">Motorisation</label><select class="select input" id="hs-fuel"><option value="">Toutes</option><option value="essence">Essence</option><option value="diesel">Diesel</option><option value="hybride">Hybride</option><option value="electrique">Électrique</option><option value="gpl">GPL</option></select></div>
+      <div class="field w3"><label for="hs-gear">Boîte de vitesses</label><select class="select input" id="hs-gear"><option value="">Toutes</option><option value="Manuelle">Manuelle</option><option value="Automatique">Automatique</option></select></div>
+      <button class="btn primary" type="submit">Chercher les meilleures annonces</button>
+    </form>
+  </div>
+  <div class="chips"><span class="muted small">Voir un exemple</span><span id="hero-chips" class="row"></span></div>
+  <ul class="proof"><li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg>3 analyses offertes, sans compte</li><li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg>Sans carte bancaire</li><li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg>Sans engagement</li></ul>
+  <p class="live-badge"><i class="live-dot"></i><span><b data-live>54</b> personnes analysent une annonce en ce moment</span></p>
+
+  <div class="demo-wrap"><div class="demo" id="demo" aria-live="polite">
+    <div class="demo-bar"><span>Analyse de <b id="demo-name"></b></span><span class="pill">Exemple</span></div>
+    <div class="demo-body">
+      <div class="demo-steps"><h4>Ce que VELTO vérifie</h4>
+        <div class="dstep"><i><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg></i><div><b>Annonce lue</b><small id="ds1"></small></div></div>
+        <div class="dstep"><i><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg></i><div><b>Prix du marché</b><small>Annonces comparables</small></div></div>
+        <div class="dstep"><i><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg></i><div><b>Fiabilité du modèle</b><small>Pannes connues</small></div></div>
+        <div class="dstep"><i><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg></i><div><b>Coût réel et marge</b><small>Au km et à la revente</small></div></div>
+      </div>
+      <div class="demo-res"><div class="demo-skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="demo-out" id="demo-out"></div></div>
+    </div>
+    <div class="demo-foot"><span class="small muted">Exemple calculé par VELTO.</span><button class="btn primary sm" type="button" data-hero>Analyser ma première annonce</button></div>
+  </div></div>
+</div></section>
+
+<section class="blk" id="comment" data-tone="light"><div class="wrap">
+  <div class="sec-head center"><p class="sec-pill"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>Comment ça marche</p><h2 class="sec-title"><span>Ta prochaine voiture,</span><span class="fade">vérifiée avant l’achat</span></h2></div>
+  <div class="how" id="how">
+    <ol class="how-steps" role="tablist" aria-label="Étapes">
+      <li><button type="button" role="tab" class="how-step on" data-i="0" data-d="20" aria-selected="true"><span>Colle un lien, le verdict tombe en quelques secondes</span><i></i></button></li>
+      <li><button type="button" role="tab" class="how-step" data-i="1" data-d="11" aria-selected="false"><span>Range tes favorites dans des dossiers et compare-les</span><i></i></button></li>
+      <li><button type="button" role="tab" class="how-step" data-i="2" data-d="9" aria-selected="false"><span>Coche la checklist pendant la visite, les alertes ressortent</span><i></i></button></li>
+    </ol>
+    <div class="how-stage"><div class="how-frame" aria-live="polite">
+      <div class="how-bar" aria-hidden="true"><i></i><i></i><i></i><span>velto</span></div>
+      <div class="how-views">
+        <figure class="how-shot on"><video src="assets/how-analyse.mp4" poster="assets/how-analyse.jpg" muted playsinline preload="auto" aria-label="Analyse d’une annonce : lien collé, score, cote et marge" width="1920" height="1080"></video></figure>
+        <figure class="how-shot"><video src="assets/how-dossiers.mp4" poster="assets/how-dossiers.jpg" muted playsinline preload="metadata" aria-label="Création d’un dossier coloré et comparaison des favorites" width="1920" height="1080"></video></figure>
+        <figure class="how-shot"><video src="assets/how-checklist.mp4" poster="assets/how-checklist.jpg" muted playsinline preload="metadata" aria-label="Checklist de visite cochée point par point" width="1920" height="1080"></video></figure>
+      </div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="blk band" id="pourquoi" data-tone="dark"><div class="wrap">
+  <div class="sec-head center"><p class="sec-pill"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Pourquoi VELTO</p><h2 class="sec-title"><span>Une annonce ne montre que ce que le vendeur veut.</span><span class="fade">VELTO te montre le reste.</span></h2></div>
+  <div class="cmp" id="cmp" data-on="0">
+    <div class="cmp-tabs" role="tablist" aria-label="Comparer">
+      <button type="button" role="tab" class="cmp-tab on" data-t="0" aria-selected="true">L’annonce te donne</button>
+      <svg class="cmp-arrow" viewBox="0 0 80 36" aria-hidden="true"><path d="M6 28C20 6 52 4 70 22"/><path d="M72 23L69.2 12.4M72 23L61.4 20.2"/></svg>
+      <button type="button" role="tab" class="cmp-tab" data-t="1" aria-selected="false">VELTO te donne</button>
+    </div>
+    <div class="cmp-card">
+      <div class="cmp-pane on" data-p="0"><div class="cmp-txt"><h3>Ce que l’annonce te donne</h3><ul class="cmp-list no"><li><i>✕</i>Le prix affiché, sans contexte</li><li><i>✕</i>« Prix équitable », sans explication</li><li><i>✕</i>21 photos choisies par le vendeur</li><li><i>✕</i>Zéro info sur le vendeur</li><li><i>✕</i>Un bouton « Message » et bonne chance</li></ul></div>
+        <div class="cmp-art"><img src="assets/phone-annonce.webp" alt="Une annonce vue sur téléphone : photos choisies par le vendeur et un bouton Message" width="726" height="946" loading="lazy"></div></div>
+      <div class="cmp-pane" data-p="1" hidden><div class="cmp-txt"><h3>Trouve les meilleures voitures, moins cher</h3><ul class="cmp-list yes"><li><i>✓</i>Compare les prix sur tout le marché</li><li><i>✓</i>Trouve la voiture idéale au meilleur prix</li><li><i>✓</i>Filtres avancés pour des résultats précis</li><li><i>✓</i>Achète en toute confiance</li></ul></div>
+        <div class="cmp-art"><img src="assets/phone-velto.webp" alt="L’application VELTO sur téléphone : recherche, filtres et annonce avec son prix" width="744" height="950" loading="lazy"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="blk" id="suivi" data-tone="dark"><div class="wrap two">
+  <div><div class="sec-head"><p class="sec-pill"><svg class="ico" aria-hidden="true"><use href="#i-dash"/></svg>Tableau de bord</p><h2 class="sec-title"><span>Garde le fil de</span><span class="fade">tous tes dossiers</span></h2></div>
+    <ul class="ticks mt-l"><li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg>Gain net par jour, mois ou an</li><li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg>Bons plans triés par score</li><li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg>Dossiers sur tous tes appareils</li></ul>
+    <p class="mt-l"><button class="btn primary" type="button" data-auth="signup">Créer mon compte</button></p></div>
+  <div class="peak-stage" id="site-peak" aria-label="Exemple de graphique du gain net estimé"></div>
+</div></section>
+
+<section class="blk band" id="score" data-tone="dark"><div class="wrap">
+  <div class="sec-head center"><p class="sec-pill"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg>Le score</p><h2 class="sec-title"><span>Un score sur 100,</span><span class="fade">lisible en une seconde</span></h2></div>
+  <div class="card score-lab" id="score-lab"></div>
+</div></section>
+
+<section class="blk band" id="tarifs" data-tone="dark"><div class="wrap">
+  <div class="sec-head center"><p class="sec-pill"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg>Tarifs</p><h2 class="sec-title"><span>Une formule</span><span class="fade">pour chaque projet</span></h2><p class="sec-sub">Sans engagement, 3 analyses offertes pour démarrer</p></div>
+  <div class="plans" id="plans"></div>
+  <div class="pack-site" id="pack-site"></div>
+  <ul class="reass" aria-label="Nos garanties"><li><svg class="ico" aria-hidden="true"><use href="#i-euro"/></svg>≈ 400 € d’écart de prix relevé en moyenne par annonce</li><li><svg class="ico" aria-hidden="true"><use href="#i-infinity"/></svg>Crédits sans expiration</li><li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Crédit recrédité si une analyse échoue</li></ul>
+  <div class="stripe-line"><span class="sbadge"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Paiement sécurisé par <b>Stripe</b></span></div>
+  </div></section>
+
+<section class="blk" id="confiance" data-tone="light"><div class="wrap">
+  <div class="sec-head center"><h2 class="sec-title"><span>Ils ont acheté</span><span class="fade">les yeux ouverts</span></h2></div>
+  <div class="tr-card" id="trust-card">
+    <div class="tr-l"><b class="tr-num" id="tr-num">871</b><p class="tr-lab">annonces passées au crible</p><p class="tr-txt">Analyses complètes et annonces repérées par le scanner, sur Leboncoin, La Centrale, AutoScout24… : prix, vendeur, historique et moteur.</p><button class="tr-btn" type="button" data-hero>Analyser une annonce</button></div>
+    <div class="tr-r"><div class="tr-feed"><div class="tr-head"><span><i class="live-dot"></i>Dernières analyses</span><span>leboncoin · La Centrale · AutoScout24</span></div><ul id="tr-list" aria-live="off"></ul></div>
+      </div>
+  </div>
+</div></section>
+
+<section class="blk" id="faq" data-tone="dark"><div class="wrap faq-grid">
+  <div class="faq-side"><h2 class="headline">Les réponses avant ta première analyse.</h2><p>Une autre question ? Écris-nous, l’équipe répond directement.</p><button class="btn ghost" type="button" data-quote>Nous écrire</button></div>
+  <div class="faq" id="faq-list"></div>
+</div></section>
+
+</main>
+
+<div class="cf" id="cf" data-tone="dark"><footer class="cf-in">
+  <div class="v-arcs" id="cf-arcs" aria-hidden="true"></div><div class="cf-shade" aria-hidden="true"></div>
+  <div class="cf-main">
+    <h2 class="cf-title">Ta première analyse est offerte.</h2>
+    <div class="cf-btns"><button class="btn primary" type="button" data-hero data-mag>Commencer gratuitement</button><button class="btn ghost" type="button" data-quote data-mag>Demander un devis</button></div>
+  </div>
+  <div class="cf-card">
+    <div class="cf-brand">
+      <span class="wm" role="img" aria-label="VELTO">velto<i></i><i></i><i></i></span>
+      <p>Trouve la bonne voiture au bon prix.</p>
+      <hr>
+      <nav class="cf-links" aria-label="Liens du site"><a class="cf-pill sm" href="#comment" data-mag>Comment ça marche</a><a class="cf-pill sm" href="#tarifs" data-mag>Tarifs</a><a class="cf-pill sm" href="#faq" data-mag>FAQ</a><button class="cf-pill sm" type="button" data-auth="login" data-mag>Se connecter</button><a class="cf-pill sm" href="mentions-legales.html" data-mag>Mentions légales</a><a class="cf-pill sm" href="conditions-generales.html" data-mag>Conditions générales</a><a class="cf-pill sm" href="confidentialite.html" data-mag>Confidentialité</a></nav>
+    </div>
+    <ul class="cf-facts" aria-label="L’essentiel">
+      <li><b>3</b><span>Analyses</span><small>offertes, sans compte</small></li>
+      <li><b>0 €</b><span>Carte bancaire</span><small>non demandée</small></li>
+      <li><b>/100</b><span>Score</span><small>lisible en 1 seconde</small></li>
+    </ul>
+    <div class="cf-bottom"><span>© 2026 VELTO. Tous droits réservés.</span><span class="sbadge"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Paiements sécurisés par <b>Stripe</b></span><span class="cf-note">Scores, cotes et marges : estimations indicatives. Aucun lien avec Leboncoin ni La Centrale.</span><button class="cf-top" id="cf-top" type="button" aria-label="Retour en haut" data-mag><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+  </div>
+  <div class="cf-giant" aria-hidden="true">velto<span class="bars"><i></i><i></i><i></i></span></div>
+</footer></div>
+</div>
+
+<!-- ================= CONNEXION / INSCRIPTION ================= -->
+<div id="auth-page" role="region" aria-label="Connexion à VELTO">
+  <section class="ap-left">
+    <div class="ap-top"><a class="l-logo" href="#top" data-home aria-label="VELTO, retour au site"><span class="vlogo" role="img" aria-label="VELTO"></span></a><a class="ap-back" href="#top" data-home>← Retour au site</a></div>
+    <div class="ap-mid"><div class="ap-card" id="ap-card"></div></div>
+    <div class="ap-bot"><span>Un seul compte pour tout VELTO</span><span class="row"><a href="conditions-generales.html">CGV</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></span></div>
+  </section>
+  <aside class="ap-right" aria-label="Aperçu de VELTO"><div class="as-show" id="ap-show"></div></aside>
+</div>
+
+<!-- ================= APPLICATION ================= -->
+<div id="app">
+  <div class="app-bg" aria-hidden="true"></div>
+  <div class="shell">
+    <div class="side-host" id="side-host"></div>
+    <div class="side-scrim" id="side-scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn burger" id="burger" type="button" aria-label="Ouvrir la navigation" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <a class="top-logo" href="#/dashboard" aria-label="VELTO, tableau de bord"><span class="vmark" role="img" aria-label="VELTO"></span></a>
+        <form class="top-url" id="top-form" novalidate><label class="sr" for="top-url">Lien d’annonce à analyser</label><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><input id="top-url" type="url" placeholder="Coller le lien d’une annonce Leboncoin" autocomplete="off"><button class="btn primary sm" type="submit">Analyser</button></form>
+        <a class="plan-chip" id="top-plan" href="#/abonnement" data-go="abonnement"></a>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Changer de thème"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      </header>
+      <main id="views"></main>
+    </div>
+  </div>
+</div>
+
+<!-- formulaire de détection Netlify Forms (la demande de devis est envoyée par le script, voir js/quote.js) -->
+<form name="devis-entreprise" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="devis-entreprise"><input name="bot-field">
+  <input name="nom"><input name="societe"><input type="email" name="email"><input name="telephone"><input name="activite"><input name="volume"><textarea name="message"></textarea>
+</form>
+
+<!-- formulaire de détection Netlify Forms : « Signaler un problème » (envoyé par js/components/report.js) -->
+<form name="signalement" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="signalement"><input name="bot-field">
+  <textarea name="message"></textarea><input type="email" name="email"><input name="page"><input name="compte"><input name="uid"><input name="plan"><input name="appareil"><input name="ecran"><input name="date">
+</form>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/components/peak-chart.js"></script>
+<script src="js/components/glass-sidebar.js"></script>
+<script src="js/app.js"></script>
+<script src="js/folders.js"></script>
+<script src="js/components/deal-card.js"></script>
+<script src="js/quote.js"></script>
+<script src="js/components/report.js"></script>
+<script src="js/components/trust.js"></script>
+<script src="js/components/ad-check.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/components/tracker.js"></script>
+<script src="js/components/onboarding.js"></script>
+<script src="js/components/welcome.js?v=1"></script>
+<script src="js/views/dashboard.js"></script>
+<script src="js/views/bons-plans.js"></script>
+<script src="js/views/dossiers.js"></script>
+<script src="js/views/recherche.js"></script>
+<script src="js/views/analyse.js"></script>
+<script src="js/views/fiabilite.js"></script>
+<script src="js/views/comparateur.js"></script>
+<script src="js/views/marge.js"></script>
+<script src="js/views/financement.js"></script>
+<script src="js/views/negociation.js"></script>
+<script src="js/views/checklist.js"></script>
+<script src="js/views/abonnement.js"></script>
+<script src="js/views/profil.js"></script>
+<script src="js/views/reglages.js"></script>
+<script src="js/views/assistant.js"></script>
+<script src="js/components/guest.js?v=1"></script>
+<script src="js/landing.js"></script>
+<script src="js/components/auth-showcase.js"></script>
+<script>AS.boot()</script>
+<script src="js/components/reveal.js"></script>
+<script src="js/components/landing-v3.js"></script>
+<script src="js/components/velto-v4.js?v=2"></script>
+<script src="js/components/chrome-arcs.js"></script><script src="js/components/chartly-fx.js"></script>
+</body>
+</html>

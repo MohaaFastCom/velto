@@ -1,0 +1,18 @@
+/* Pages légales : mise en page lisible, même thème que le reste de VELTO */
+.legal{max-width:46rem;margin:0 auto;padding:0 20px 80px}
+.legal-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0 12px}
+.legal-back{font-size:14px;font-weight:650;color:var(--accent)}
+.legal-back:hover{text-decoration:underline}
+.legal h1{font-size:clamp(32px,6vw,46px);margin:40px 0 10px}
+.legal h2{font-size:19px;margin:36px 0 8px}
+.legal .lead{color:var(--muted);font-size:17px;margin-bottom:12px}
+.legal p,.legal li{font-size:15px;line-height:1.75}
+.legal ul{list-style:disc;padding-left:22px}
+.legal li{margin:6px 0}
+.legal a{color:var(--accent)}
+.legal mark{background:var(--warn-soft);color:var(--warn);padding:1px 6px;border-radius:6px;font-weight:650}
+.legal hr{border:0;height:1px;background:var(--line);margin:48px 0 16px}
+.legal-nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13.5px}
+.legal-nav a{color:var(--muted)}
+.legal-nav a:hover,.legal-nav a[aria-current]{color:var(--fg)}
+.legal-head .vlogo{--h:30px}

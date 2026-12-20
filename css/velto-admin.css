@@ -1,0 +1,86 @@
+/* VELTO · dashboard admin : fond clair, accent bleu, repères d'angle sur les cartes */
+:root{--bg:#f4f5f7;--card:#fff;--ink:#101820;--muted:#6a7482;--line:#e2e5ea;--acc:#2358e6;--bad:#c2312d;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+[hidden]{display:none!important}
+h1,h2{margin:0;font-weight:600}
+h1{font-size:22px;letter-spacing:-.01em}
+h2{font-size:13px;color:var(--muted);font-weight:600}
+p{margin:0}
+code{font-family:"Geist Mono",monospace;font-size:12px;background:#eef0f4;padding:1px 5px;border-radius:4px}
+.muted{color:var(--muted);font-size:13px}
+.msg{min-height:20px;font-size:13px;color:var(--muted)}
+.msg.bad{color:var(--bad)}
+
+.btn,.seg button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px}
+.btn:hover{border-color:#c9ced6}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:focus-visible,.seg button:focus-visible,.link:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-radius:0;padding:6px 12px;color:var(--muted);background:transparent;font-size:13px}
+.seg button.on{background:var(--acc);color:#fff}
+
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate-card{width:min(380px,100%);display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+label{display:grid;gap:5px;font-size:13px;font-weight:600}
+input,select{font:inherit;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+
+.dash{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.bar-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;border:0 solid var(--acc);pointer-events:none}
+.card::before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px;border-top-left-radius:var(--r)}
+.card::after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:var(--r)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:12px 0 14px}
+.kpi{display:grid;gap:6px;align-content:start}
+.big{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.big b{font:500 38px/1 "Geist Mono",monospace;letter-spacing:-.03em}
+.big span{color:var(--muted);font-size:12px}
+.link{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:13px;background:#eef1f6;padding:8px 12px;border-radius:8px}
+.link::after{content:"›";color:#fff;background:var(--acc);width:20px;height:20px;border-radius:5px;display:grid;place-items:center;line-height:1}
+.link:hover{background:#e4e9f2}
+
+.mid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-bottom:14px}
+.low{display:grid;grid-template-columns:1fr 1.6fr;gap:14px}
+.card.wide{min-width:0}
+
+.frow{display:grid;grid-template-columns:minmax(120px,1.1fr) 1.2fr minmax(110px,.9fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.frow:first-child{margin-top:12px}
+.flabel b{display:block;font-weight:600}
+.flabel span,.fval span{display:block;color:var(--muted);font-size:12px}
+.fval{text-align:right}
+.fval b{font:500 17px "Geist Mono",monospace}
+.ftrack{height:6px;background:#eceff3;border-radius:3px}
+.ftrack i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.srow{display:grid;grid-template-columns:90px 1fr 48px;gap:12px;align-items:center;padding:8px 0;font-size:13px}
+.srow b{text-align:right;font-family:"Geist Mono",monospace;font-weight:500}
+
+#chart svg{width:100%;height:auto;display:block}
+#chart text{font:10px "Geist Mono",monospace;fill:var(--muted)}
+#chart .grid{stroke:var(--line);stroke-width:1}
+#chart rect{fill:var(--ink)}
+#chart rect:hover{fill:var(--acc)}
+
+.inline{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end;margin:14px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+.del{font:inherit;font-size:12px;color:var(--bad);background:none;border:0;cursor:pointer;padding:2px 4px}
+
+@media (max-width:1000px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .mid,.low{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .kpis{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr auto}
+  .frow .ftrack{grid-column:1/-1;order:3}
+  .inline{grid-template-columns:1fr 1fr}
+  .inline .btn{grid-column:1/-1}
+}

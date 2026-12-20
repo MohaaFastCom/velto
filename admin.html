@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELTO · Tableau de bord</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/velto-admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3/dist/umd/supabase.js"></script>
+</head>
+<body>
+<main id="gate" class="gate" hidden>
+  <form id="login" class="gate-card" novalidate>
+    <h1>Espace admin</h1>
+    <p class="muted">Réservé au propriétaire de VELTO.</p>
+    <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+    <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Se connecter</button>
+    <p id="gate-msg" class="msg" role="alert"></p>
+  </form>
+</main>
+
+<div id="dash" class="dash" hidden>
+  <header class="bar">
+    <div><h1>Vue d’ensemble</h1><p class="muted" id="range-text"></p></div>
+    <div class="bar-actions">
+      <div class="seg" id="period" role="group" aria-label="Période">
+        <button data-d="7">7 j</button><button data-d="28" class="on">28 j</button><button data-d="90">90 j</button>
+      </div>
+      <button class="btn primary" id="refresh">Actualiser</button>
+      <button class="btn" id="logout">Déconnexion</button>
+    </div>
+  </header>
+  <p id="status" class="msg" role="status"></p>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="mid">
+    <article class="card wide" id="funnel-card">
+      <h2>Le chemin et le rythme</h2>
+      <p class="muted">Du premier regard jusqu’au paiement, échelle logarithmique.</p>
+      <div id="funnel"></div>
+    </article>
+    <article class="card" id="daily-card">
+      <div class="card-head">
+        <h2 id="daily-title">Inscriptions par jour</h2>
+        <div class="seg" id="metric"><button data-m="signups" class="on">Inscriptions</button><button data-m="visitors">Visiteurs</button></div>
+      </div>
+      <div id="chart"></div>
+    </article>
+  </section>
+
+  <section class="low">
+    <article class="card" id="sources-card"><h2>D’où viennent les visiteurs</h2><div id="sources"></div></article>
+    <article class="card wide" id="creas">
+      <h2>Mes créas</h2>
+      <p class="muted">Note ici les vues de tes vidéos TikTok, YouTube, Instagram. Elles alimentent la première ligne du chemin.</p>
+      <form id="creas-form" class="inline">
+        <label>Date<input name="day" type="date" required></label>
+        <label>Plateforme<select name="platform"><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="autre">Autre</option></select></label>
+        <label>Posts publiés<input name="posts" type="number" min="0" value="1" required></label>
+        <label>Vues gagnées<input name="views" type="number" min="0" required></label>
+        <button class="btn primary" type="submit">Enregistrer</button>
+      </form>
+      <div class="scroll"><table id="creas-table"></table></div>
+    </article>
+  </section>
+</div>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* VELTO · barre latérale plate. Structure et classes .gn-* issues du composant 21st.dev « Liquid Glass Expandable Sidebar »
+   (Troy Lorents / Automate Flows, MIT) ; la matière verre, le flou et la réfraction sont retirés : surface pleine, filet, état actif en palier de surface. */
+.gn-scope{color:var(--fg);font:inherit;min-inline-size:0;max-inline-size:100%}
+.gn-scope *,.gn-scope *::before,.gn-scope *::after{box-sizing:border-box}
+.gn-scope [hidden]{display:none!important}
+.gn-scope a{color:inherit;text-decoration:none}
+.gn-scope button,.gn-scope input{font:inherit;color:inherit}
+.gn-scope button{cursor:pointer}
+.gn-scope :focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.gn-filter-defs{position:absolute;pointer-events:none}
+.gn-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gn-material{display:none}
+
+.gn-sidebar{position:relative;display:flex;flex-direction:column;inline-size:260px;max-inline-size:100%;block-size:100%;padding:16px 12px;background:var(--deep);border-inline-end:1px solid var(--line);transition:inline-size .3s var(--ease),padding .3s var(--ease)}
+.gn-sidebar-surface{display:none}
+.gn-sidebar[data-expanded="false"]{inline-size:64px;padding-inline:8px}
+.gn-sidebar :is(button,input,a){min-block-size:36px}
+.gn-sidebar button{display:grid;place-items:center;background:transparent;border:0;border-radius:var(--radius-sm);inline-size:36px;padding:0;flex:0 0 36px;color:var(--muted);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.gn-sidebar button:hover{background:var(--surface);color:var(--fg)}
+.gn-sidebar svg{inline-size:16px;block-size:16px;stroke-width:1.5;flex:none}
+
+.gn-sidebar-brand{display:flex;align-items:center;gap:8px;padding:4px 4px 16px;flex-shrink:0}
+.gn-sidebar-brand button{margin-inline-start:auto}
+.gn-sidebar[data-expanded="false"] .gn-sidebar-brand{flex-direction:column;gap:8px;padding-inline:0}
+.gn-sidebar[data-expanded="false"] .gn-sidebar-brand button{margin:0}
+.gn-sidebar-mark{display:grid;place-items:center;flex:none;inline-size:32px;block-size:32px}
+.gn-sidebar-brand-copy,.gn-sidebar-label{min-inline-size:0}
+.gn-sidebar-brand-copy strong,.gn-sidebar-label strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:500}
+.gn-sidebar-brand-copy small,.gn-sidebar-account small{display:block;margin-block-start:2px;color:var(--muted);font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+
+.gn-sidebar-search{min-inline-size:0;display:flex;align-items:center;gap:8px;margin-block-end:16px;padding-inline:10px 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--muted);flex-shrink:0}
+.gn-sidebar-search input{inline-size:100%;min-inline-size:0;padding:0 4px;background:transparent;border:0;outline:0;font-size:14px;color:var(--fg)}
+.gn-sidebar-search input::placeholder{color:var(--faint);opacity:1}
+.gn-sidebar-search input::-webkit-search-cancel-button{display:none}
+.gn-sidebar-search:focus-within{border-color:var(--line-2)}
+.gn-sidebar-search button{margin-inline-start:0}
+@media (pointer:coarse){.gn-sidebar-search input{font-size:16px}}
+
+.gn-sidebar-body{position:relative;flex:1 1 auto;min-block-size:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.gn-sidebar[data-expanded="false"] .gn-sidebar-body[data-scrollable="false"]{overflow:visible}
+.gn-sidebar-selection{position:absolute;inset:0 0 auto;height:36px;opacity:0;border-radius:var(--radius-sm);pointer-events:none;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .3s var(--ease),height .3s var(--ease),opacity .2s var(--ease)}
+.gn-sidebar-group + .gn-sidebar-group{margin-block-start:24px}
+.gn-sidebar-group p{margin:0 10px 8px;color:var(--faint);font-size:12px;font-weight:400}
+.gn-sidebar-group ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.gn-sidebar-row{display:flex;align-items:center}
+.gn-sidebar-row a,.gn-sidebar-account{display:flex;align-items:center;position:relative;gap:10px;padding-inline:10px;border-radius:var(--radius-sm);min-inline-size:0}
+.gn-sidebar-row a{flex:1;block-size:36px;color:var(--muted);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.gn-sidebar-row a:hover{background:var(--surface);color:var(--fg)}
+.gn-sidebar a[data-selected="true"]{color:var(--fg);font-weight:500;background:transparent}
+.gn-sidebar-icon{display:grid;place-items:center;flex:0 0 16px}
+.gn-sidebar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.gn-sidebar-badge{inline-size:6px;block-size:6px;flex:none;border-radius:50%;background:var(--accent)}
+.gn-sidebar-empty{margin:0;padding:8px 4px;color:var(--muted);font-size:13px}
+
+.gn-sidebar-account{min-block-size:52px;margin-block-start:12px;padding:12px 4px 0;border-block-start:1px solid var(--line);border-radius:0;flex-shrink:0}
+.gn-sidebar-account[aria-current]{background:var(--surface-2)}
+.gn-sidebar-avatar{display:grid;place-items:center;flex:none;inline-size:28px;block-size:28px;border-radius:50%;background:var(--surface-3);color:var(--fg);font:500 12px var(--mono)}
+.gn-sidebar-account > svg{margin-inline-start:auto;color:var(--muted)}
+
+.gn-sidebar[data-expanded="false"] :is(.gn-sidebar-row a,.gn-sidebar-account){justify-content:center;padding-inline:0}
+.gn-sidebar[data-expanded="false"] .gn-sidebar-label{display:none;position:absolute;inset-inline-start:calc(100% + 8px);z-index:2;inline-size:max-content;max-inline-size:160px;padding:6px 10px;background:var(--surface-3);border:1px solid var(--line-2);border-radius:var(--radius-sm);color:var(--fg);font-size:13px}
+.gn-sidebar[data-expanded="false"] a:is(:hover,:focus-visible) .gn-sidebar-label{display:block}
+
+/* déconnexion et logo */
+.gn-sidebar button.gn-logout{display:flex;align-items:center;justify-content:flex-start;gap:10px;inline-size:100%;flex:0 0 36px;margin-block-start:4px;padding-inline:10px;color:var(--muted);font-size:14px;border-radius:var(--radius-sm)}
+.gn-sidebar button.gn-logout:hover{color:var(--fg)}
+.gn-sidebar[data-expanded="false"] button.gn-logout{justify-content:center;padding-inline:0;inline-size:36px;margin-inline:auto}
+.gn-sidebar[data-expanded="false"] .gn-logout-label{display:none}
+.gn-brand-logo{display:flex;align-items:center;min-inline-size:0}
+.gn-brand-logo .gn-full{--h:28px}
+.gn-brand-logo .gn-mini{display:none;--h:10px;inline-size:32px;block-size:auto}
+.gn-sidebar[data-expanded="false"] .gn-brand-logo .gn-full{display:none}
+.gn-sidebar[data-expanded="false"] .gn-brand-logo .gn-mini{display:block}

@@ -1,0 +1,240 @@
+/* VELTO v5 · fond « rideaux » du hero, landing plus compacte et fluide sur mobile, interface de l'essai sans compte.
+   À charger EN DERNIER (après velto-v4.css). Aucune règle existante n'est supprimée : tout se règle ici. */
+
+/* ============ 1. Retraits : offre de lancement ============ */
+.promo-pill,#landing .promo-pill{display:none!important}
+
+/* ============ 2. Hero : fond rideaux (lumière dorée, lavande à gauche, menthe à droite) ============ */
+#landing .hero{
+  --cw-gold:90,150,255;      /* plis : bleu clair (palette blanc / noir / bleu) */
+  --cw-cream:255,255,255;
+  --cw-lav:196,216,255;      /* bleu glacier, bas gauche */
+  --cw-mint:222,236,255;     /* bleu très pâle, bas droite */
+  --cw-base-a:#eaf1ff;--cw-base-b:#ffffff;--cw-base-c:#e8f0ff;
+  --cw-glow:rgba(255,255,255,.94);
+  padding:clamp(92px,10vw,116px) 0 clamp(28px,4vw,56px);
+}
+html:not([data-theme="light"]) #landing .hero{
+  --cw-gold:30,110,255;--cw-cream:8,10,16;--cw-lav:16,56,170;--cw-mint:10,40,110;
+  --cw-base-a:#06080e;--cw-base-b:#090c14;--cw-base-c:#05070c;
+  --cw-glow:rgba(7,9,15,.92);
+}
+/* plis verticaux : barres de lumière larges, irrégulières, très floutées (comme un rideau en contre-jour) */
+#landing .hero::before{
+  content:"";position:absolute;inset:-40px -40px 0;z-index:-2;pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      rgba(var(--cw-gold),.30) 0%,rgba(var(--cw-gold),.42) 3%,rgba(var(--cw-gold),.06) 7%,
+      rgba(255,255,255,.55) 10%,rgba(var(--cw-gold),.16) 14%,transparent 18%,
+      rgba(var(--cw-gold),.38) 22%,rgba(255,255,255,.40) 26%,transparent 31%,
+      transparent 43%,rgba(var(--cw-gold),.08) 48%,transparent 53%,
+      transparent 63%,rgba(var(--cw-gold),.12) 68%,transparent 73%,
+      rgba(var(--cw-gold),.20) 77%,rgba(255,255,255,.45) 82%,rgba(var(--cw-gold),.40) 87%,rgba(255,255,255,.2) 91%,
+      rgba(var(--cw-gold),.34) 96%,rgba(var(--cw-gold),.16) 100%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,transparent 3px 11px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 4px),
+    linear-gradient(90deg,var(--cw-base-a) 0%,var(--cw-base-b) 24%,var(--cw-base-b) 50%,var(--cw-base-b) 76%,var(--cw-base-c) 100%);
+  -webkit-mask-image:none;mask-image:none;
+  filter:blur(16px);
+}
+html:not([data-theme="light"]) #landing .hero::before{opacity:.45}
+/* voiles : lueur claire derrière le texte, lavande et menthe dans les coins du bas, fondu vers la page */
+#landing .hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(56% 46% at 50% 34%,var(--cw-glow),transparent 72%),
+    radial-gradient(640px 460px at 0 min(100svh,880px),rgba(var(--cw-lav),.95),transparent 72%),
+    radial-gradient(640px 460px at 100% min(100svh,880px),rgba(var(--cw-mint),.95),transparent 72%),
+    linear-gradient(180deg,transparent 72%,var(--bg) 100%);
+}
+/* les points décoratifs de l'ancien fond ne sont plus utilisés dans le hero */
+#landing .hero .hero-pill{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html[data-theme="light"] #landing .l-head .l-head-in{background:rgba(255,255,255,.82);border-color:rgba(20,40,90,.10);box-shadow:0 12px 34px -16px rgba(20,60,140,.28),inset 0 1px 0 #fff}
+html[data-theme="light"] #landing .l-head.stuck .l-head-in{background:rgba(255,255,255,.9)}
+
+/* ============ 3. Hero : espacements resserrés ============ */
+#landing .hero-pill{min-height:30px;font-size:12.5px}
+#landing .hero h1{margin-top:18px;min-height:0}
+#landing .hero .lead{margin-top:14px;font-size:clamp(15px,1.5vw,18px)}
+#landing .hero-mode{margin-top:20px}
+#landing .hero-box{margin-top:10px}
+#landing .hero .chips{margin-top:14px}
+#landing .proof{margin-top:12px;gap:6px 20px}
+#landing .live-badge{margin-top:10px}
+#landing .demo-wrap{margin-top:clamp(26px,3.4vw,40px)}
+#landing .demo-body{min-height:0}
+#landing .hero .urlbox{box-shadow:0 14px 34px -20px rgba(10,40,110,.30)}
+
+/* ============ 4. Sections : rythme plus serré, titres moins massifs ============ */
+#landing .blk{padding:clamp(44px,5.6vw,80px) 0}
+#landing .sec-head{margin-bottom:clamp(22px,3.2vw,38px)}
+#landing .sec-title{margin-top:14px;font-size:clamp(28px,3.9vw,48px)}
+#landing .sec-sub{margin-top:12px}
+#landing .final{padding:clamp(56px,8vw,104px) 0}
+#landing .final h2{font-size:clamp(30px,4.6vw,56px);margin-top:16px}
+#landing .final .row{margin-top:24px}
+#landing .final-sub{margin-top:12px}
+#landing .blk.band{background:linear-gradient(180deg,var(--bg) 0,var(--deep) clamp(48px,8vw,110px),var(--deep) calc(100% - clamp(48px,8vw,110px)),var(--bg) 100%)}
+
+/* ============ 5. Mobile : sections compactes, lisibles, sans effets qui gênent le défilement ============ */
+@media (max-width:760px){
+  #landing .wrap{padding-inline:16px}
+  /* en-tête : le filtre de flou créait un repère pour la barre de navigation fixe du bas, qui restait collée en haut */
+  #landing .l-head .l-head-in{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--surface) 94%,transparent)}
+  #landing .l-head .l-cta .btn.primary{min-height:38px;padding-inline:14px;font-size:13px}
+  /* hero */
+  #landing .hero{padding:80px 0 20px}
+  #landing .hero-pill{display:none}
+  #landing .hero h1{font-size:clamp(26px,7.6vw,38px);letter-spacing:-.045em;margin-top:6px}
+  #landing .hl-box{max-width:100%}
+  #landing .hero .lead{font-size:15px;line-height:1.5;margin-top:10px;max-width:34ch}
+  #landing .hero-mode{display:flex;width:100%;margin-top:16px}
+  #landing .hero-mode button{flex:1;min-height:40px;padding-inline:6px;font-size:13px;white-space:nowrap}
+  #landing .hero .urlbox{min-height:54px;padding:5px 5px 5px 14px;gap:8px}
+  #landing .hero .urlbox .ico{display:none}
+  #landing .hero .urlbox input{min-width:0;font-size:15px}
+  #landing .hero .urlbox .btn{min-height:44px;padding:0 16px}
+  #landing .hero .chips{margin-top:12px;gap:6px 8px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 6px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+  #landing .hero .chips::-webkit-scrollbar{display:none}
+  #landing .hero .chips>.muted{display:none}
+  #landing .hero .chips .row{flex-wrap:nowrap;gap:8px}
+  #landing .hero .chip{flex:none;white-space:nowrap;min-height:36px}
+  #landing .proof{gap:4px 14px;font-size:12px;margin-top:10px}
+  #landing .live-badge{display:none}
+  /* aperçu d'analyse : uniquement le résultat */
+  #landing .demo-wrap{margin-top:20px;animation:none}
+  #landing .demo,#landing .demo-wrap::after{animation:none}
+  #landing .demo-steps{display:none}
+  #landing .demo-bar{padding:10px 14px;font-size:13px}
+  #landing .demo-res{padding:14px}
+  #landing .hc-main{margin-top:14px;gap:10px}
+  #landing .hc-rows>div{padding:7px 0;font-size:13px}
+  #landing .hc-verdict{margin-top:12px}
+  #landing .gauge{display:none}
+  #landing .demo-foot{padding:10px 14px;gap:8px}
+  #landing .demo-foot .small{display:none}
+  #landing .demo-foot .btn{width:100%}
+  /* sections */
+  #landing .blk{padding:34px 0}
+  #landing .sec-head{margin-bottom:18px}
+  #landing .sec-pill{height:30px;padding:0 13px 0 10px;font-size:12.5px;gap:8px}
+  #landing .sec-pill .ico{width:15px;height:15px}
+  #landing .sec-title{margin-top:10px;font-size:clamp(24px,7.2vw,30px);letter-spacing:-.04em;line-height:1.08}
+  #landing .sec-sub{font-size:14px;margin-top:8px}
+  #landing .blk.band{background:var(--deep)}
+  #landing .blk:not(.tools-sec)::before{display:none}
+  /* comment ça marche */
+  #landing .how{gap:14px}
+  #landing .how-steps{flex-direction:row;overflow-x:auto;border-top:0;gap:8px;margin-inline:-16px;padding:0 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  #landing .how-steps::-webkit-scrollbar{display:none}
+  #landing .how-steps li{flex:0 0 78%;scroll-snap-align:start}
+  #landing .how-step{height:100%;padding:12px 14px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.35;background:var(--surface)}
+  #landing .how-step.on{border-color:var(--accent-line)}
+  #landing .how-step i{left:14px;right:14px;bottom:6px;width:auto;border-radius:2px}
+  #landing .how-stage{perspective:none;padding:0}
+  #landing .how-frame,#landing .how-stage:hover .how-frame{transform:none!important;border-radius:12px;box-shadow:0 18px 34px -22px rgba(0,0,0,.5)}
+  #landing .how-bar{height:22px}
+  /* pourquoi velto */
+  #landing .cmp-tabs{margin-bottom:12px;gap:10px}
+  #landing .cmp-arrow{display:none}
+  #landing .cmp-tab{font-size:14px;padding:8px 6px}
+  #landing .cmp-pane{gap:6px}
+  #landing .cmp-txt h3{font-size:18px}
+  #landing .cmp-list{gap:10px;font-size:14.5px}
+  #landing .cmp-art{height:210px}
+  /* tableau de bord + score */
+  #landing .two{gap:18px}
+  #landing .ticks.mt-l,#landing .mt-l{margin-top:14px}
+  #landing .peak-stage{max-width:100%;overflow:hidden}
+  #landing .score-lab{padding:16px;border-radius:20px}
+  #landing .sl-chips{gap:6px}
+  /* tarifs */
+  #landing #tarifs .plans{margin-top:30px;row-gap:34px;gap:34px}
+  #landing #tarifs .plan.tf-card{padding:20px 16px;border-radius:22px}
+  #landing #tarifs .plan-price b{font-size:40px}
+  #landing #tarifs .plan-feat{gap:9px;padding:14px 0 16px}
+  #landing #tarifs .plan .btn{min-height:48px}
+  #landing .reass{gap:8px;margin-top:20px;font-size:13px}
+  #landing .stripe-line{margin-top:14px}
+  /* confiance */
+  #landing .tr-card{padding:20px 16px;gap:18px;border-radius:22px}
+  #landing .tr-num{font-size:clamp(56px,18vw,76px)}
+  #landing .tr-lab{font-size:22px;margin-top:6px}
+  #landing .tr-txt{font-size:14px;margin-top:10px}
+  #landing .tr-btn{margin-top:16px;width:100%}
+  #landing #tr-list{height:236px}
+  #landing .tr-mascot{display:none}
+  /* faq */
+  #landing .faq-item summary{padding:14px 16px;font-size:15px}
+  #landing .faq-item p{padding:0 16px 14px;font-size:14px}
+  /* appel final */
+  #landing .final{padding:40px 0}
+  #landing .final-eyebrow{display:none}
+  #landing .final h2{font-size:clamp(26px,8vw,34px)}
+  #landing .final .row{flex-direction:column;gap:8px}
+  /* pied de page : plus de rideau haut de 100 % de l'écran */
+  #landing .cf-marquee,#landing .cf-grid{display:none}
+  #landing .cf-main{padding:36px 16px 8px;gap:16px}
+  #landing .cf-title{font-size:clamp(24px,7.4vw,32px)}
+  #landing .cf-giant{font-size:30vw;opacity:.7!important}
+  #landing .cf-bottom{padding-bottom:84px;gap:8px 16px}
+  #landing .cf-pill{min-height:42px}
+  #landing .cf-pill.sm{min-height:34px;padding:0 13px}
+}
+
+/* ============ 6. Interface de l'essai sans compte : bouton du haut, bandeau, questionnaire, fenêtre ============ */
+.top-guest{display:none;white-space:nowrap}
+html.is-guest .top-guest{display:inline-flex}
+@media (max-width:640px){html.is-guest .top-guest{display:none}}
+
+.gb{position:fixed;z-index:350;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 20px);padding:8px 8px 8px 16px;border-radius:999px;border:1px solid var(--line-2);background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:0 18px 40px -18px rgba(0,0,0,.45);font-size:13px;animation:gb-in .45s cubic-bezier(.2,.9,.3,1) both}
+.gb[hidden]{display:none}
+.gb-t{min-width:0;line-height:1.3}
+.gb-t b{font-weight:650}
+.gb .btn{flex:none;border-radius:999px}
+.gb-x{flex:none;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.gb-x .ico{width:14px;height:14px}
+@keyframes gb-in{from{opacity:0;transform:translate(-50%,16px)}}
+html.fb-on .gb,html.gm-on .gb{display:none}
+@media (max-width:640px){.gb{left:10px;right:10px;transform:none;width:auto;border-radius:18px;padding:8px 8px 8px 14px;font-size:12.5px}@keyframes gb-in{from{opacity:0;transform:translateY(16px)}}}
+
+.fb{position:fixed;z-index:400;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px 18px 16px;border-radius:22px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);box-shadow:0 30px 70px -26px rgba(0,0,0,.55);opacity:0;transform:translateY(28px);transition:opacity .3s ease,transform .5s cubic-bezier(.2,.9,.3,1)}
+.fb.on{opacity:1;transform:none}
+@media (min-width:720px){.fb{left:auto;right:20px;bottom:20px;width:392px}}
+.fb-x{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.fb-x .ico{width:15px;height:15px}
+.fb-q{padding-right:30px;font-size:16px;font-weight:650;letter-spacing:-.02em}
+.fb-sub{margin-top:8px;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.fb-rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.fb-rate button{min-height:46px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);font:600 13.5px var(--font,inherit);cursor:pointer;transition:transform .12s ease-out,border-color .2s,background .2s}
+.fb-rate button:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.fb-rate button:active,.fb-chip:active{transform:scale(.97)}
+.fb fieldset{border:0;padding:0;margin:0 0 12px;min-width:0}
+.fb legend{padding:0 28px 8px 0;font-size:13.5px;font-weight:650}
+.fb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fb-chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);font:500 13px var(--font,inherit);cursor:pointer;transition:transform .12s ease-out,background .2s,color .2s,border-color .2s}
+.fb-chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.fb textarea{width:100%;min-height:58px;resize:none;font-size:14px}
+.fb-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.fb-foot .btn{border-radius:999px;min-width:104px}
+
+.gm{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px;background:rgba(8,10,16,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:gm-in .25s ease both}
+.gm-card{width:min(400px,100%);padding:26px 22px 18px;border-radius:24px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);animation:gm-pop .45s cubic-bezier(.2,.9,.3,1) both}
+.gm-ico{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--surface-2);color:var(--muted)}
+.gm-ico .ico{width:20px;height:20px}
+.gm-card h2{margin-top:14px;font-size:21px;letter-spacing:-.03em;line-height:1.2}
+.gm-card p{margin:8px 0 18px;font-size:14px;line-height:1.5;color:var(--muted)}
+.gm-card .btn{min-height:50px;border-radius:999px}
+.gm-card .link-btn{width:100%;margin-top:6px;min-height:40px}
+@keyframes gm-in{from{opacity:0}}
+@keyframes gm-pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+
+@media (prefers-reduced-motion:reduce){
+  .gb,.gm,.gm-card{animation:none}
+  .fb{transition:opacity .2s ease;transform:none}
+  #landing .hero::before{filter:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .gb,.gm{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .gb{background:var(--surface)}
+}
